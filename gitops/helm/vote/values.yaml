@@ -1,0 +1,20 @@
+
+replicaCount: 2
+
+image:
+  repository: emmanuelogah/voting-app
+  tag: "v1.0.0"
+  pullPolicy: IfNotPresent
+
+container:
+  name: vote
+  port: 80
+
+service:
+  type: NodePort
+  name: vote-service
+  port: 5000
+  targetPort: 80
+  nodePort: 31000
+
+namespace: vote

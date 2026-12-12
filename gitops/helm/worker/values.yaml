@@ -1,0 +1,9 @@
+replicaCount: 2
+
+image:
+  repository: emmanuelogah/worker-app
+  tag: "v1.0.0"
+  pullPolicy: IfNotPresent
+  
+container:
+  name: worker

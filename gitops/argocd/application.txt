@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vote
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Emmy-github-webdev/canary-gitops.git
+    path: gitops/kubernetes
+    targetRevision: HEAD
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: vote
