@@ -1,17 +1,4 @@
-apiVersion: argoproj.io/v1alpha1
-kind: Application
+apiVersion: v1
+kind: Namespace
 metadata:
-  name: vote-namespace
-  namespace: argocd
-spec:
-  project: default
-  source:
-    repoURL: https://github.com/Emmy-github-webdev/canary-gitops.git
-    path: gitops/kubernetes
-    targetRevision: HEAD
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: vote
-  syncPolicy:
-    syncOptions:
-      - CreateNamespace=true
+  name: vote
