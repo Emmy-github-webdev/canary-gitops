@@ -1,5 +1,5 @@
 
-replicaCount: 3
+replicaCount: 2
 
 image:
   repository: emmanuelogah/voting-app
