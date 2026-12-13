@@ -12,7 +12,8 @@ container:
 
 service:
   type: NodePort
-  name: vote-service
+  # name: vote-service
+  name: vote
   port: 5000
   targetPort: 80
   nodePort: 31000

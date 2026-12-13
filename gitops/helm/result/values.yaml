@@ -11,7 +11,8 @@ container:
 
 service:
   type: NodePort
-  name: result-service
+  # name: result-service
+  name: result
   port: 5001
   targetPort: 80
   nodePort: 31001
