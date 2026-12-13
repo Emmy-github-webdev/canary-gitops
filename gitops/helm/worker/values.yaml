@@ -2,8 +2,10 @@ replicaCount: 3
 
 image:
   repository: emmanuelogah/worker-app
-  tag: "v1.0.0"
+  tag: "v1.0.1"
   pullPolicy: IfNotPresent
   
 container:
   name: worker
+
+namespace: vote
