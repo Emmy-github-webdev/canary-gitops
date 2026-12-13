@@ -18,3 +18,9 @@ service:
   nodePort: 31000
 
 namespace: vote
+
+gateway:
+  enabled: true
+  parentRef:
+    name: traefik-gateway
+  hostname: vote.localhost
