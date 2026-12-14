@@ -16,18 +16,21 @@ spec:
 
   template:
     metadata:
-      labels:
-        app: {{ .Release.Name }}
       annotations:
         prometheus.io/scrape: "true"
-        prometheus.io/port: "3000"
         prometheus.io/path: "/metrics"
+        prometheus.io/port: "80"
+      labels:
+        app: {{ .Release.Name }}
 
     spec:
       containers:
         - name: {{ .Values.container.name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: SERVICE_NAME
+              value: {{ .Values.service.canaryName | quote }}
           ports:
             - name: vote
               containerPort: {{ .Values.container.port }}
