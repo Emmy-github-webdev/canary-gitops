@@ -6,13 +6,9 @@ metadata:
   labels:
     app: {{ .Release.Name }}
 spec:
-  # type: {{ .Values.service.type }}
   ports:
     - name: {{ .Values.service.name }}
       port: {{ .Values.service.port }}
-      # targetPort: {{ .Values.service.targetPort }}
-      # nodePort: {{ .Values.service.nodePort }}
-      # protocol: TCP
   selector:
     app: {{ .Release.Name }}
 
@@ -26,12 +22,8 @@ metadata:
   labels:
     app: {{ .Release.Name }}
 spec:
-  # type: {{ .Values.service.type }}
   ports:
     - name: {{ .Values.service.canaryName }}
       port: {{ .Values.service.port }}
-      # targetPort: {{ .Values.service.targetPort }}
-      # nodePort: {{ .Values.service.nodePort }}
-      # protocol: TCP
   selector:
     app: {{ .Release.Name }}
