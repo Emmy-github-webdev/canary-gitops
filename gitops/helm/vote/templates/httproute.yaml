@@ -18,8 +18,8 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: {{ .Values.service.name }}
+        - name: {{ .Release.Name }}-service
           port: {{ .Values.service.port }}
-        - name: {{ .Values.service.canaryName }}
+        - name: {{ .Release.Name }}-canary-service
           port: {{ .Values.service.port }}
 {{- end }}

@@ -25,8 +25,8 @@ spec:
               protocol: TCP
   strategy:
     canary:
-      canaryService: {{ .Values.service.canaryName }}
-      stableService: {{ .Values.service.name }}
+      canaryService: {{ .Release.Name }}-canary-service
+      stableService: {{ .Release.Name }}-service
       dynamicStableScale: true
       trafficRouting:
         plugins:

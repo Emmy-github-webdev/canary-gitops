@@ -13,7 +13,7 @@ container:
 service:
   type: NodePort
   name: vote-service
-  canaryName: canary-vote-service
+  canaryName: vote-canary-service
   port: 5000
   targetPort: 80
   nodePort: 31000
