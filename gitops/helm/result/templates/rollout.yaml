@@ -10,11 +10,6 @@ spec:
   selector:
     matchLabels:
       app: {{ .Release.Name }}
-  strategy:
-    canary:
-      steps:
-        - setWeight: 20
-        - pause: {}
   template:
     metadata:
       labels:
@@ -28,3 +23,25 @@ spec:
             - name: result
               containerPort: {{ .Values.container.port }}
               protocol: TCP
+  strategy:
+    canary:
+      canaryService: {{ .Values.service.canaryName }}
+      stableService: {{ .Values.service.name }}
+      dynamicStableScale: true
+      trafficRouting:
+        plugins:
+          argoproj-labs/gatewayAPI:
+            httpRoute: {{ .Release.Name }}-route
+            namespace: {{ .Values.namespace }} rollout resides
+      steps:
+        - setWeight: 30
+        - pause: {}
+        - setWeight: 40
+        - pause:
+            duration: 10s
+        - setWeight: 60
+        - pause:
+            duration: 10s
+        - setWeight: 80
+        - pause:
+            duration: 10s
