@@ -16,3 +16,5 @@ service:
 
 persistence:
   enabled: false
+
+namespace: vote
