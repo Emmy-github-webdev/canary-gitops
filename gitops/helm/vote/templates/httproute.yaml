@@ -20,4 +20,6 @@ spec:
       backendRefs:
         - name: {{ .Values.service.name }}
           port: {{ .Values.service.port }}
+        - name: {{ .Values.service.canaryName }}
+          port: {{ .Values.service.port }}
 {{- end }}
