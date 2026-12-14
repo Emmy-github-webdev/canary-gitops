@@ -28,7 +28,7 @@ spec:
                 rate(
                   http_request_duration_seconds_count{
                     code!~"5..",
-                    service="{{args.service-name}}"
+                    service="{{`{{args.service-name}}`}}"
                   }[5m]
                 )
               )
@@ -37,7 +37,7 @@ spec:
                 sum(
                   rate(
                     http_request_duration_seconds_count{
-                      service="{{args.service-name}}"
+                      service="{{`{{args.service-name}}`}}"
                     }[5m]
                   )
                 ),
