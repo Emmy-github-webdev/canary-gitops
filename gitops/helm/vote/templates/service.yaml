@@ -3,10 +3,6 @@ kind: Service
 metadata:
   name: {{ .Release.Name }}-public-service
   namespace: {{ .Values.namespace }}
-  annotations:
-    prometheus.io/scrape: 'true'
-    prometheus.io/port: '3000'
-    prometheus.io/path: '/metrics'
   labels:
     app: {{ .Release.Name }}
 spec:
@@ -26,10 +22,6 @@ kind: Service
 metadata:
   name: {{ .Release.Name }}-service
   namespace: {{ .Values.namespace }}
-  annotations:
-    prometheus.io/scrape: 'true'
-    prometheus.io/port: '3000'
-    prometheus.io/path: '/metrics'
   labels:
     app: {{ .Release.Name }}
 spec:
@@ -49,10 +41,6 @@ kind: Service
 metadata:
   name: {{ .Release.Name }}-canary-service
   namespace: {{ .Values.namespace }}
-  annotations:
-    prometheus.io/scrape: 'true'
-    prometheus.io/port: '3000'
-    prometheus.io/path: '/metrics'
   labels:
     app: {{ .Release.Name }}
 spec:
