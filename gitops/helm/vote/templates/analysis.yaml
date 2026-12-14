@@ -1,0 +1,46 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: vote-success-rate
+  namespace: {{ .Values.namespace }}
+
+spec:
+  args:
+    - name: service-name
+
+  metrics:
+    - name: success-rate
+      interval: 30s
+      count: 5
+      failureLimit: 2
+
+      successCondition: result[0] >= 0.95
+      failureCondition: result[0] < 0.95
+
+      provider:
+        prometheus:
+          address: http://prometheus-server.monitoring.svc.cluster.local:80
+
+          query: |
+            (
+              sum(
+                rate(
+                  http_request_duration_seconds_count{
+                    code!~"5..",
+                    service="{{args.service-name}}"
+                  }[5m]
+                )
+              )
+              /
+              clamp_min(
+                sum(
+                  rate(
+                    http_request_duration_seconds_count{
+                      service="{{args.service-name}}"
+                    }[5m]
+                  )
+                ),
+                0.001
+              )
+            )
