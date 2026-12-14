@@ -33,7 +33,7 @@ spec:
         plugins:
           argoproj-labs/gatewayAPI:
             httpRoute: {{ .Release.Name }}-route
-            namespace: {{ .Values.namespace }} rollout resides
+            namespace: {{ .Values.namespace }}
       steps:
         - setWeight: 30
         - pause: {}
