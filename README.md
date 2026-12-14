@@ -1,6 +1,20 @@
 # canary-gitops
+A developer pushes a new application version.
 
-Prerequsite
+Argo CD deploys the updated manifests.
+
+Argo Rollouts starts the canary deployment.
+
+Traefik and Gateway API distribute traffic between stable and canary versions.
+
+Prometheus monitors application performance.
+
+An AnalysisTemplate evaluates the error rate.
+
+If the error rate exceeds your threshold, Argo Rollouts aborts the rollout.
+
+Traffic returns to the stable version.
+## Prerequsite
 - Docker
 - Kubernetes
 - Helm
@@ -9,6 +23,62 @@ Prerequsite
 - Traefik
 - Gateway API
 - Prometheus
+## Architecture
+```
+                  Git Repository
+                        |
+                        v
+                     Argo CD
+                        |
+                        v
+                  Argo Rollouts
+                        |
+                 Canary Deployment
+                        |
+                 +------+------+
+                 |             |
+                 v             v
+            Stable Pods    Canary Pods
+                 |             |
+                 v             v
+           vote-service   vote-canary-service
+                 |             |
+                 +------+------+
+                        |
+                        v
+                 Traefik Gateway
+                        |
+                        v
+                    HTTPRoute
+                        |
+                        v
+                 External Users
+
+
+          Internal Application Consumers
+                        |
+                        v
+                vote-public-service
+                        |
+                        v
+                 Voting Application
+
+
+                  Prometheus
+                      |
+                      v
+               AnalysisTemplate
+                      |
+                Argo Rollouts
+                      |
+               +------+------+
+               |             |
+            Healthy       Unhealthy
+               |             |
+               v             v
+           Continue        Abort
+            Rollout        Rollout
+```
 ## Setup
 - Build Docker images and push to Docker Hun
 ```

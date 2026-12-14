@@ -1,3 +1,4 @@
+
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
@@ -5,15 +6,23 @@ metadata:
   namespace: {{ .Values.namespace }}
   labels:
     app: {{ .Release.Name }}
+
 spec:
   replicas: {{ .Values.replicaCount }}
+
   selector:
     matchLabels:
       app: {{ .Release.Name }}
+
   template:
     metadata:
       labels:
         app: {{ .Release.Name }}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3000"
+        prometheus.io/path: "/metrics"
+
     spec:
       containers:
         - name: {{ .Values.container.name }}
@@ -26,23 +35,31 @@ spec:
 
   strategy:
     canary:
-      canaryService: {{ .Release.Name }}-canary-service
+      canaryService: {{ .Release.Name }}-public-service
       stableService: {{ .Release.Name }}-service
       dynamicStableScale: true
+
       trafficRouting:
         plugins:
           argoproj-labs/gatewayAPI:
             httpRoute: {{ .Release.Name }}-route
             namespace: {{ .Values.namespace }}
+
+      analysis:
+        templates:
+          - templateName: vote-success-rate
+        args:
+          - name: service-name
+            value: "{{ .Release.Name }}-public-service"
+        startingStep: 2
+
       steps:
-        - setWeight: 30
-        - pause: {}
+        - setWeight: 20
+        - pause:
+            duration: 2m
         - setWeight: 40
         - pause:
-            duration: 10s
-        - setWeight: 60
-        - pause:
-            duration: 10s
+            duration: 2m
         - setWeight: 80
         - pause:
-            duration: 10s
+            duration: 2m
