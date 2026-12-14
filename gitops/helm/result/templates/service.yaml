@@ -6,15 +6,17 @@ metadata:
   labels:
     app: {{ .Release.Name }}
 spec:
-  type: {{ .Values.service.type }}
+  # type: {{ .Values.service.type }}
   ports:
     - name: {{ .Values.service.name }}
       port: {{ .Values.service.port }}
-      targetPort: {{ .Values.service.targetPort }}
-      nodePort: {{ .Values.service.nodePort }}
-      protocol: TCP
+      # targetPort: {{ .Values.service.targetPort }}
+      # nodePort: {{ .Values.service.nodePort }}
+      # protocol: TCP
   selector:
     app: {{ .Release.Name }}
+
+
 ---
 apiVersion: v1
 kind: Service
@@ -24,12 +26,12 @@ metadata:
   labels:
     app: {{ .Release.Name }}
 spec:
-  type: {{ .Values.service.type }}
+  # type: {{ .Values.service.type }}
   ports:
     - name: {{ .Values.service.canaryName }}
       port: {{ .Values.service.port }}
-      targetPort: {{ .Values.service.targetPort }}
-      nodePort: {{ .Values.service.nodePort }}
-      protocol: TCP
+      # targetPort: {{ .Values.service.targetPort }}
+      # nodePort: {{ .Values.service.nodePort }}
+      # protocol: TCP
   selector:
     app: {{ .Release.Name }}
