@@ -10,38 +10,53 @@ spec:
   selector:
     matchLabels:
       app: {{ .Release.Name }}
+
   template:
     metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "80"
       labels:
         app: {{ .Release.Name }}
+
     spec:
       containers:
         - name: {{ .Values.container.name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: SERVICE_NAME
+              value: {{ .Values.service.canaryName | quote }}
           ports:
             - name: result
               containerPort: {{ .Values.container.port }}
               protocol: TCP
+
   strategy:
     canary:
       canaryService: {{ .Release.Name }}-canary-service
       stableService: {{ .Release.Name }}-service
       dynamicStableScale: true
+
       trafficRouting:
         plugins:
           argoproj-labs/gatewayAPI:
             httpRoute: {{ .Release.Name }}-route
             namespace: {{ .Values.namespace }}
+
+      analysis:
+        templates:
+          - templateName: result-success-rate
+        startingStep: 2
+
       steps:
-        - setWeight: 30
-        - pause: {}
+        - setWeight: 20
+        - pause:
+            duration: 2m
         - setWeight: 40
         - pause:
-            duration: 10s
-        - setWeight: 60
-        - pause:
-            duration: 10s
+            duration: 2m
         - setWeight: 80
         - pause:
-            duration: 10s
+            duration: 2m
