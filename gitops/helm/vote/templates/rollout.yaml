@@ -38,7 +38,7 @@ spec:
 
   strategy:
     canary:
-      canaryService: {{ .Release.Name }}-public-service
+      canaryService: {{ .Release.Name }}-canary-service
       stableService: {{ .Release.Name }}-service
       dynamicStableScale: true
 
@@ -51,9 +51,6 @@ spec:
       analysis:
         templates:
           - templateName: vote-success-rate
-        args:
-          - name: service-name
-            value: "{{ .Release.Name }}-public-service"
         startingStep: 2
 
       steps:
