@@ -17,6 +17,7 @@ Traffic returns to the stable version.
 ## Prerequsite
 - Docker
 - Kubernetes
+- Minikube
 - Helm
 - Argo CD
 - Argo Rollouts
