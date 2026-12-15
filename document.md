@@ -1,5 +1,15 @@
 # Canary GitOps Platform: Progressive Delivery for a Containerized Voting Application
 
+[![GitHub repository](https://img.shields.io/badge/GitHub-canary--gitops-181717?logo=github&logoColor=white)](https://github.com/Emmy-github-webdev/canary-gitops)
+[![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
+[![Helm](https://img.shields.io/badge/Helm-Packaging-0F1689?logo=helm&logoColor=white)](https://helm.sh/)
+[![Argo CD](https://img.shields.io/badge/Argo-CD-EF7B4D?logo=argo&logoColor=white)](https://argoproj.github.io/cd/)
+[![Argo Rollouts](https://img.shields.io/badge/Argo-Rollouts-EF7B4D?logo=argo&logoColor=white)](https://argoproj.github.io/rollouts/)
+[![Traefik](https://img.shields.io/badge/Traefik-Gateway-24A1C1?logo=traefikproxy&logoColor=white)](https://traefik.io/traefik/)
+[![Gateway API](https://img.shields.io/badge/Kubernetes-Gateway%20API-326CE5?logo=kubernetes&logoColor=white)](https://gateway-api.sigs.k8s.io/)
+[![Prometheus](https://img.shields.io/badge/Prometheus-Monitoring-E6522C?logo=prometheus&logoColor=white)](https://prometheus.io/)
+
 ## Overview
 
 This project demonstrates a production-style GitOps workflow for a multi-service voting application. Application configuration is stored in Git, Argo CD continuously reconciles it with Kubernetes, Argo Rollouts releases the application progressively, and Prometheus supplies metrics that decide whether a rollout continues or rolls back.
