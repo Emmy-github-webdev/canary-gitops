@@ -2,7 +2,7 @@
 
 set -u
 
-URL="${VOTE_URL:-http://127.0.0.1:36631/}"
+URL="${VOTE_URL:-http://vote.localhost/}"
 INTERVAL_SECONDS="${VOTE_INTERVAL:-0.5}"
 COOKIE_JAR="${VOTE_COOKIE_JAR:-/tmp/vote-canary-cookies.txt}"
 
