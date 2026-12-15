@@ -6,6 +6,7 @@ metadata:
   labels:
     app: {{ .Release.Name }}
 spec:
+  revisionHistoryLimit: 3
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
