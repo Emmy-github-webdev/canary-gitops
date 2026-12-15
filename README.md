@@ -443,7 +443,16 @@ kubectl get endpointslices -n vote
 - Rollout thresholds should be adjusted based on real service-level objectives and traffic volume.
 - The local setup is a demonstration platform, not a production-hardened cluster.
 
-## Recruiter-focused project summary
+![](./images/vote-app.png)
+
+![](./images/argocd-1.png)
+![](./images/argocd-2.png)
+
+![](./images/traefik-1.png)
+![](./images/traefik-2.png)
+
+
+## Project summary
 
 This project demonstrates practical DevOps and platform-engineering capabilities across the delivery lifecycle:
 
